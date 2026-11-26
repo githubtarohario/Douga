@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML確認サーバー</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>HTML確認サーバー</h1>
+    <p>作った HTML ファイルをアップロードすると、確認用の URL が発行されます。</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. アップロード</h2>
+      <form id="form">
+        <label>名前（出席番号など）
+          <input id="name" maxlength="30" placeholder="例: 12 山田" required>
+        </label>
+        <label>タイトル（空欄なら &lt;title&gt; を使用）
+          <input id="title" maxlength="60" placeholder="例: 自己紹介ページ">
+        </label>
+
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab active" data-mode="file">ファイルを選ぶ</button>
+          <button type="button" class="tab" data-mode="paste">コードを貼り付け</button>
+        </div>
+
+        <div id="mode-file">
+          <label id="drop" class="drop">
+            <input id="file" type="file" accept=".html,.htm,text/html">
+            <span id="drop-text">ここに .html ファイルをドラッグ<br>またはクリックして選択</span>
+          </label>
+        </div>
+        <div id="mode-paste" hidden>
+          <textarea id="code" spellcheck="false" placeholder="<!DOCTYPE html>&#10;<html>&#10;  ..."></textarea>
+        </div>
+
+        <p class="hint">※ CSS や JavaScript は HTML の中（&lt;style&gt; / &lt;script&gt;）に書いてください。画像はネット上の URL を使ってください。</p>
+        <button id="submit" class="primary" type="submit">アップロード</button>
+        <p id="error" class="error" role="alert"></p>
+      </form>
+
+      <div id="result" class="result" hidden>
+        <p>アップロードしました！ この URL で確認できます：</p>
+        <div class="url-row">
+          <input id="url" readonly>
+          <button id="copy" type="button">コピー</button>
+          <a id="open" class="button primary" target="_blank" rel="noopener">開く</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="list-head">
+        <h2>2. みんなのページ</h2>
+        <input id="filter" type="search" placeholder="名前・タイトルで絞り込み">
+        <button id="reload" type="button">更新</button>
+      </div>
+      <p id="ttl" class="hint"></p>
+      <ul id="list" class="list"></ul>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
