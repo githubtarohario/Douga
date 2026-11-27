@@ -11,14 +11,34 @@ Vercel（Functions）＋ Upstash Redis で動きます。
 
 - CSS / JavaScript は HTML 内（`<style>` / `<script>`）に書きます。画像はネット上の URL を使います
 - 上限 500KB、保存期間 30 日
-- 下の「みんなのページ」で全員のアップロードを一覧・絞り込みできます（先生の確認用）
+- 下の「自分がアップしたページ」に、そのブラウザでアップロードしたページが表示されます
+
+## 先生用管理ページ（/admin）
+
+`https://<サイトのURL>/admin` にユーザーIDとパスワードでログインして使います。
+
+- 全員のアップロードを「新しい順」または「名前ごと」に表示
+- 名前・タイトルで絞り込み、URL コピー、ページを開く
+- チェックしたページをまとめて削除
+
+ユーザーIDは環境変数 `ADMIN_USER`（未設定なら `admin`）、パスワードは `ADMIN_PASSWORD` に設定します（パスワード未設定だとログインできません）。
+
+```powershell
+vercel env add ADMIN_PASSWORD production
+```
+
+設定・変更した後は `vercel --prod` で再デプロイすると反映されます。
+ローカルで試すときは `$env:ADMIN_PASSWORD='好きなパスワード'; npm run local` で起動します。
 
 ## ファイル構成
 
 | ファイル | 役割 |
 | --- | --- |
 | `index.html` / `style.css` / `app.js` | アップロード画面 |
-| `api/pages.js` | `POST` アップロード / `GET` 一覧 |
+| `api/pages.js` | `POST` アップロード |
+| `admin.html` / `admin.css` / `admin.js` | 先生用管理ページ |
+| `api/admin.js` | 管理用 API（`GET` 全件一覧 / `DELETE` 削除、要パスワード） |
+| `lib/auth.js` | 管理パスワードの確認 |
 | `api/view.js` | `/v/:id` でアップロードした HTML を表示（`vercel.json` で書き換え） |
 | `lib/store.js` | Redis への保存（環境変数が無い時はメモリ保存） |
 | `dev-server.js` | Vercel なしで動かすローカル確認用サーバー |

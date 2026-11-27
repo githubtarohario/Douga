@@ -45,3 +45,26 @@ export async function listPages(limit = 100) {
   const cutoff = Date.now() - TTL_SEC * 1000;
   return metas.filter((m) => new Date(m.date).getTime() > cutoff);
 }
+
+// 指定した ID のページを削除（本体と一覧の両方）
+export async function deletePages(ids) {
+  const target = new Set(ids);
+  if (!target.size) return 0;
+  let removed = 0;
+  if (redis) {
+    const rows = await redis.lrange(LIST_KEY, 0, -1);
+    for (const row of rows) {
+      const meta = typeof row === 'string' ? JSON.parse(row) : row;
+      if (target.has(meta.id)) {
+        removed += await redis.lrem(LIST_KEY, 0, typeof row === 'string' ? row : JSON.stringify(row));
+      }
+    }
+    await redis.del(...[...target].map(pageKey));
+  } else {
+    const before = mem.list.length;
+    mem.list = mem.list.filter((m) => !target.has(m.id));
+    removed = before - mem.list.length;
+    for (const id of target) mem.pages.delete(id);
+  }
+  return removed;
+}

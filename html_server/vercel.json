@@ -1,3 +1,6 @@
 {
-  "rewrites": [{ "source": "/v/:id", "destination": "/api/view?id=:id" }]
+  "rewrites": [
+    { "source": "/v/:id", "destination": "/api/view?id=:id" },
+    { "source": "/admin", "destination": "/admin.html" }
+  ]
 }

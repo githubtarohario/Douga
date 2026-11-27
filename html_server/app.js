@@ -63,11 +63,12 @@ $('form').addEventListener('submit', async (e) => {
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'アップロードに失敗しました');
 
-    const url = new URL(data.url, location.origin).href;
+    const url = data.url;
     $('url').value = url;
     $('open').href = url;
     $('result').hidden = false;
-    loadList();
+    addMine({ ...data.page, url });
+    renderList();
   } catch (err) {
     $('error').textContent = err.message;
   } finally {
@@ -87,21 +88,42 @@ $('copy').addEventListener('click', async () => {
   setTimeout(() => ($('copy').textContent = 'コピー'), 1500);
 });
 
-// ---- 一覧 ----
+// ---- 自分のアップロード（このブラウザに記録） ----
+const MINE_KEY = 'html-server:mine';
+const TTL_MS = 30 * 24 * 60 * 60 * 1000;
+
+function loadMine() {
+  try {
+    const rows = JSON.parse(localStorage.getItem(MINE_KEY) || '[]');
+    return rows.filter((p) => Date.now() - new Date(p.date).getTime() < TTL_MS);
+  } catch {
+    return [];
+  }
+}
+
+function addMine(page) {
+  const rows = [page, ...loadMine()].slice(0, 50);
+  try { localStorage.setItem(MINE_KEY, JSON.stringify(rows)); } catch {}
+}
+
+// 公開URL（ログインが必要な長いURLの記録は短い本番URLに置き換える）
+function pageUrl(p) {
+  return p.url && !/-projects.vercel.app/.test(p.url) ? p.url : `https://html-server-eight.vercel.app/v/${p.id}`;
+}
+
 function formatDate(iso) {
   const d = new Date(iso);
   return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 }
 
 function renderList() {
-  const q = $('filter').value.trim().toLowerCase();
-  const rows = pages.filter((p) => !q || `${p.name} ${p.title}`.toLowerCase().includes(q));
+  const rows = loadMine();
   const list = $('list');
   list.replaceChildren();
   if (!rows.length) {
     const li = document.createElement('li');
     li.className = 'empty';
-    li.textContent = pages.length ? '該当するページはありません' : 'まだアップロードはありません';
+    li.textContent = 'まだアップロードはありません';
     list.append(li);
     return;
   }
@@ -114,11 +136,11 @@ function renderList() {
     title.textContent = p.title;
     const meta = document.createElement('div');
     meta.className = 'meta';
-    meta.textContent = `${p.name} ・ ${formatDate(p.date)} ・ ${Math.ceil(p.size / 1024)}KB`;
+    meta.textContent = `${p.name} ・ ${formatDate(p.date)} ・ ${pageUrl(p)}`;
     info.append(title, meta);
     const a = document.createElement('a');
     a.className = 'button';
-    a.href = `/v/${p.id}`;
+    a.href = pageUrl(p);
     a.target = '_blank';
     a.rel = 'noopener';
     a.textContent = '開く';
@@ -127,18 +149,4 @@ function renderList() {
   }
 }
 
-async function loadList() {
-  try {
-    const res = await fetch('/api/pages');
-    const data = await res.json();
-    pages = data.pages || [];
-    $('ttl').textContent = `※ アップロードしたページは ${data.ttlDays} 日後に自動で削除されます。`;
-  } catch {
-    pages = [];
-  }
-  renderList();
-}
-
-$('filter').addEventListener('input', renderList);
-$('reload').addEventListener('click', loadList);
-loadList();
+renderList();

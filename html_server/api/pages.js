@@ -1,4 +1,5 @@
-import { savePage, listPages, TTL_DAYS } from '../lib/store.js';
+import { savePage, TTL_DAYS } from '../lib/store.js';
+import { publicOrigin } from '../lib/origin.js';
 
 const MAX_BYTES = 500 * 1024; // 500KB
 
@@ -23,11 +24,6 @@ function extractTitle(html) {
   return m ? m[1].trim() : '';
 }
 
-// 一覧を取得
-export async function GET() {
-  return json(200, { pages: await listPages(), ttlDays: TTL_DAYS });
-}
-
 // HTML をアップロード
 export async function POST(request) {
   let body;
@@ -48,5 +44,5 @@ export async function POST(request) {
 
   const page = { id: newId(), name, title, size, date: new Date().toISOString(), html };
   const meta = await savePage(page);
-  return json(201, { page: meta, url: `/v/${page.id}` });
+  return json(201, { page: meta, url: `${publicOrigin(request)}/v/${page.id}`, ttlDays: TTL_DAYS });
 }
