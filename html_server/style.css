@@ -104,3 +104,16 @@ button:disabled { opacity: .6; cursor: wait; }
   .url-row input { flex-basis: 100%; }
   .list-head input { flex-basis: 100%; }
 }
+
+.attach { margin-top: 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; }
+.attach-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .9rem; }
+.button.small, button.small { padding: 5px 12px; font-size: .85rem; }
+.attach-list { list-style: none; margin: 8px 0 0; padding: 0; }
+.attach-list li { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-top: 1px solid var(--line); font-size: .88rem; }
+.attach-list li:first-child { border-top: none; }
+.attach-list img { width: 40px; height: 40px; object-fit: cover; border-radius: 6px; background: var(--bg); flex: none; }
+.attach-list .ficon { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 6px; background: var(--bg); color: var(--muted); font-size: .7rem; flex: none; }
+.attach-list .fname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.attach-list .fsize { color: var(--muted); font-size: .8rem; }
+.attach-list .note { color: var(--muted); font-size: .75rem; }
+.hint code { font-size: .78rem; }

@@ -27,9 +27,9 @@ async function send(res, response) {
 http.createServer(async (req, res) => {
   try {
     const { pathname } = new URL(req.url, 'http://x');
-    const m = pathname.match(/^\/v\/([^/]+)$/);
+    const m = pathname.match(/^\/v\/([^/]+)(?:\/(.*))?$/);
     if (m) {
-      req.url = `/api/view?id=${encodeURIComponent(m[1])}`;
+      req.url = `/api/view?id=${encodeURIComponent(m[1])}&file=${encodeURIComponent(m[2] ?? '')}`;
       return send(res, await viewApi.GET(await toRequest(req)));
     }
     if (pathname === '/api/pages' || pathname === '/api/admin') {

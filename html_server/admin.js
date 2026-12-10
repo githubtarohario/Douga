@@ -115,14 +115,14 @@ function rowEl(p) {
   title.textContent = p.title;
   const meta = document.createElement('div');
   meta.className = 'meta';
-  meta.textContent = `${p.name} ・ ${formatDate(p.date)} ・ ${Math.ceil(p.size / 1024)}KB`;
+  meta.textContent = `${p.name} ・ ${formatDate(p.date)} ・ ${Math.ceil(p.size / 1024)}KB` + (p.files ? ` ・ 画像など ${p.files} 個` : '');
   info.append(title, meta);
 
   const actions = document.createElement('div');
   actions.className = 'actions';
   const open = document.createElement('a');
   open.className = 'button primary';
-  open.href = `${origin}/v/${p.id}`;
+  open.href = `${origin}/v/${p.id}/`;
   open.target = '_blank';
   open.rel = 'noopener';
   open.textContent = '開く';
@@ -131,7 +131,7 @@ function rowEl(p) {
   copy.textContent = 'URLコピー';
   copy.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText(`${origin}/v/${p.id}`);
+      await navigator.clipboard.writeText(`${origin}/v/${p.id}/`);
       copy.textContent = 'コピー済み';
       setTimeout(() => (copy.textContent = 'URLコピー'), 1500);
     } catch {}

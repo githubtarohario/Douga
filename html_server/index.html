@@ -30,15 +30,26 @@
 
         <div id="mode-file">
           <label id="drop" class="drop">
-            <input id="file" type="file" accept=".html,.htm,text/html">
-            <span id="drop-text">ここに .html ファイルをドラッグ<br>またはクリックして選択</span>
+            <input id="file" type="file" multiple accept=".html,.htm,text/html,image/*,.css,.js">
+            <span id="drop-text">ここに .html ファイル（画像もいっしょに）をドラッグ<br>またはクリックして選択</span>
           </label>
         </div>
         <div id="mode-paste" hidden>
           <textarea id="code" spellcheck="false" placeholder="<!DOCTYPE html>&#10;<html>&#10;  ..."></textarea>
         </div>
 
-        <p class="hint">※ CSS や JavaScript は HTML の中（&lt;style&gt; / &lt;script&gt;）に書いてください。画像はネット上の URL を使ってください。</p>
+        <div class="attach">
+          <div class="attach-head">
+            <span>画像・CSS・JS（任意）</span>
+            <label class="button small">ファイルを追加
+              <input id="attach" type="file" multiple accept="image/*,.css,.js" hidden>
+            </label>
+          </div>
+          <ul id="attach-list" class="attach-list"></ul>
+          <p class="hint">HTML の中では <code>&lt;img src="photo.jpg"&gt;</code> のように<b>ファイル名だけ</b>で指定してください（<code>images/photo.jpg</code> と書いても表示されます）。大きな写真は自動で縮小します。最大 20 個・合計 3MB まで。</p>
+        </div>
+
+        <p class="hint">※ CSS / JavaScript は HTML の中に書いても、別ファイルで追加してもかまいません。</p>
         <button id="submit" class="primary" type="submit">アップロード</button>
         <p id="error" class="error" role="alert"></p>
       </form>
