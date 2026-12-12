@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>課題チェック（先生用）</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="admin">
+  <header class="bar">
+    <h1>課題チェック（先生用）</h1>
+    <button id="logout" class="link" hidden>ログアウト</button>
+  </header>
+
+  <main>
+    <section id="login" class="card" hidden>
+      <h2>先生用パスワード</h2>
+      <form id="loginForm">
+        <label>パスワード
+          <input id="password" type="password" autocomplete="current-password">
+        </label>
+        <p id="loginError" class="error" role="alert"></p>
+        <button class="primary" type="submit">ログイン</button>
+      </form>
+    </section>
+
+    <div id="panel" hidden>
+      <section class="card">
+        <h2 id="formTitle">課題を追加</h2>
+        <form id="taskForm" novalidate>
+          <label>タイトル（必須）
+            <input id="title" maxlength="100" required>
+          </label>
+          <label>説明
+            <textarea id="description" rows="3" maxlength="2000"></textarea>
+          </label>
+          <label>締切（空欄なら締切なし）
+            <input id="deadline" type="datetime-local">
+          </label>
+          <p id="formError" class="error" role="alert"></p>
+          <div class="row">
+            <button class="primary" type="submit" id="saveBtn">追加する</button>
+            <button class="secondary" type="button" id="cancelEdit" hidden>編集をやめる</button>
+          </div>
+        </form>
+      </section>
+
+      <div class="list-head">
+        <h2>提出状況</h2>
+        <button id="reload" class="secondary small" type="button">最新にする</button>
+      </div>
+      <p id="message" class="message" role="status"></p>
+      <div id="tasks" class="admin-tasks"></div>
+      <p id="empty" class="empty" hidden>課題はまだありません。上のフォームから追加してください。</p>
+    </div>
+  </main>
+
+  <script src="/admin.js"></script>
+</body>
+</html>

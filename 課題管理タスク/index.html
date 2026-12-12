@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>課題チェック</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="bar">
+    <h1>課題チェック</h1>
+    <button id="changeUser" class="link" hidden>変更</button>
+  </header>
+
+  <main>
+    <section id="login" class="card" hidden>
+      <h2>はじめに入力してください</h2>
+      <form id="loginForm" novalidate>
+        <label>出席番号
+          <input id="no" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="例: 12">
+        </label>
+        <label>名前
+          <input id="name" autocomplete="name" maxlength="30" placeholder="例: 山田太郎">
+        </label>
+        <p id="loginError" class="error" role="alert"></p>
+        <button class="primary" type="submit">はじめる</button>
+      </form>
+    </section>
+
+    <section id="board" hidden>
+      <p id="who" class="who"></p>
+      <p id="message" class="message" role="status"></p>
+      <ul id="tasks" class="tasks"></ul>
+      <p id="empty" class="empty" hidden>いまは課題がありません。</p>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
