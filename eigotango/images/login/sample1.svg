@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="開いた本">
+  <circle cx="100" cy="100" r="92" fill="#dbeafe"/>
+  <path d="M30 70 Q65 55 100 72 L100 150 Q65 133 30 148 Z" fill="#fff" stroke="#2563eb" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M170 70 Q135 55 100 72 L100 150 Q135 133 170 148 Z" fill="#fff" stroke="#2563eb" stroke-width="5" stroke-linejoin="round"/>
+  <text x="65" y="112" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="#2563eb" text-anchor="middle">A</text>
+  <text x="135" y="112" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="#f59e0b" text-anchor="middle">あ</text>
+</svg>

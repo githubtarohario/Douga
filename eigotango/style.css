@@ -1,0 +1,187 @@
+:root {
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --primary: #2563eb;
+  --ok: #16a34a;
+  --ng: #dc2626;
+  --border: #e5e7eb;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app-header {
+  background: var(--primary);
+  color: #fff;
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.app-header h1 { font-size: 1.25rem; margin: 0; }
+.app-header nav { display: flex; gap: 4px; }
+.tab {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.5);
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.tab.active { background: #fff; color: var(--primary); }
+.tab:disabled { opacity: .4; cursor: not-allowed; }
+
+main { max-width: 720px; margin: 0 auto; padding: 16px; }
+
+.view { display: none; }
+.view.active { display: block; }
+
+.card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+}
+
+h2 { margin-top: 0; }
+h3 { margin: 24px 0 8px; font-size: 1rem; }
+
+.field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 14px; }
+.field.inline { flex-direction: row; align-items: center; gap: 8px; }
+.field span { font-weight: bold; font-size: .9rem; }
+
+input[type="text"], input[type="password"], select {
+  padding: 10px;
+  font-size: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+button, .file-btn {
+  padding: 10px 16px;
+  font-size: .95rem;
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+}
+button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+button.danger { color: var(--ng); border-color: #fecaca; }
+button.big { width: 100%; font-size: 1.2rem; padding: 14px; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.row input { flex: 1; min-width: 120px; }
+
+.info { color: var(--muted); font-size: .9rem; }
+.hint { color: var(--muted); font-size: .85rem; }
+
+/* クイズ */
+.quiz-top { display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 8px; }
+.timer { height: 10px; background: var(--border); border-radius: 5px; overflow: hidden; }
+#timer-bar { height: 100%; width: 100%; background: var(--ok); }
+#timer-bar.warn { background: #f59e0b; }
+#timer-bar.danger { background: var(--ng); }
+
+.flashcard {
+  background: var(--card);
+  border-radius: 16px;
+  margin: 16px 0;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0,0,0,.08);
+}
+.word { font-size: 2.6rem; font-weight: bold; letter-spacing: .02em; }
+.feedback { height: 1.6em; margin-top: 8px; font-weight: bold; font-size: 1.1rem; }
+.feedback.ok { color: var(--ok); }
+.feedback.ng { color: var(--ng); }
+
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  font-size: 1.1rem;
+  padding: 16px;
+  min-height: 64px;
+}
+.choice .num {
+  flex: none;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-weight: bold;
+}
+.choice.correct { background: #dcfce7; border-color: var(--ok); }
+.choice.wrong { background: #fee2e2; border-color: var(--ng); }
+
+/* 結果・一覧 */
+.result-score { font-size: 3rem; font-weight: bold; margin: 0; color: var(--primary); }
+.result-detail { font-size: 1.1rem; }
+
+table.list { width: 100%; border-collapse: collapse; font-size: .95rem; }
+table.list th, table.list td { padding: 8px; border-bottom: 1px solid var(--border); text-align: left; }
+table.list th { background: #f9fafb; }
+table.list td button { padding: 4px 8px; font-size: .8rem; }
+table.list tr.me td { background: #eff6ff; }
+
+@media (max-width: 480px) {
+  .choices { grid-template-columns: 1fr; }
+  .word { font-size: 2rem; }
+}
+
+/* 管理画面 */
+.login { max-width: 400px; margin: 24px auto; }
+.error { color: var(--ng); font-size: .9rem; min-height: 1.2em; }
+.warn-text { color: #b45309; font-weight: bold; font-size: .9rem; }
+.app-footer { text-align: center; padding: 24px; font-size: .85rem; }
+.app-footer a { color: var(--muted); }
+
+/* ログイン・新規登録 */
+.switch { text-align: center; font-size: .9rem; margin-top: 16px; }
+.user-box { display: flex; align-items: center; gap: 8px; font-size: .9rem; }
+.welcome { font-size: 1.1rem; font-weight: bold; margin-top: 0; }
+
+/* 問題形式 */
+.word.sentence { font-size: 1.4rem; line-height: 1.6; padding: 0 20px; text-align: center; }
+.explanation { min-height: 1.4em; color: var(--muted); font-size: .95rem; padding: 0 16px 8px; text-align: center; }
+.csv-help { background: #f9fafb; border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; margin: 8px 0; }
+.csv-help summary { cursor: pointer; font-weight: bold; }
+.csv-help pre { background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 8px; overflow-x: auto; font-size: .85rem; }
+@media (max-width: 480px) { .word.sentence { font-size: 1.15rem; } }
+
+/* 管理画面：問題セット */
+.btn-group { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.editor { margin-top: 16px; }
+.editor.readonly .editable { display: none; }
+#question-add-form #qa-q { width: 100%; margin-top: 8px; }
+#question-form-box summary { cursor: pointer; font-weight: bold; margin: 12px 0 4px; }
+.list th, #set-list td:nth-child(3), #set-list td:nth-child(4), #set-list td:nth-child(5) { white-space: nowrap; }
+.row input.page-input { flex: 0 1 140px; }
+
+/* ページ範囲 */
+.page-range { display: flex; align-items: center; gap: 8px; }
+.page-range select { flex: 1; min-width: 0; }
+#page-info { margin: 2px 0 0; }
+
+.result-score small { font-size: 1rem; font-weight: normal; color: var(--muted); }
+
+/* ログイン画面の画像 */
+.login-image { display: block; width: 160px; height: 160px; object-fit: contain; margin: 0 auto 8px; }

@@ -1,0 +1,8 @@
+node_modules
+.vercel
+.env*
+.playwright-mcp
+
+# 公開リポジトリに載せないもの（管理画面のID・パスワード、単語集の元データ）
+URL.txt
+Target*.csv

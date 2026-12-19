@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>管理画面 | 英単語フラッシュカード</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>管理画面</h1>
+    <nav id="admin-nav" hidden>
+      <button class="tab active" data-view="scores">ランキング管理</button>
+      <button class="tab" data-view="words">問題セット管理</button>
+      <button class="tab" data-view="users">ユーザー管理</button>
+      <button class="tab" id="logout-btn">ログアウト</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ログイン -->
+    <section id="view-login" class="view active">
+      <form id="login-form" class="card login">
+        <h2>ログイン</h2>
+        <label class="field">
+          <span>ユーザーID</span>
+          <input id="login-user" type="text" autocomplete="username" required>
+        </label>
+        <label class="field">
+          <span>パスワード</span>
+          <input id="login-pass" type="password" autocomplete="current-password" required>
+        </label>
+        <p id="login-error" class="error"></p>
+        <button type="submit" class="primary big">ログイン</button>
+        <p class="hint"><a href="./">← アプリに戻る</a></p>
+      </form>
+    </section>
+
+    <!-- ランキング管理 -->
+    <section id="view-scores" class="view">
+      <div class="card">
+        <h2>ランキング管理</h2>
+        <div class="row">
+          <input id="score-filter" type="text" placeholder="名前で絞り込み">
+          <button id="score-reload">更新</button>
+        </div>
+        <p id="score-status" class="info"></p>
+        <div class="row">
+          <button id="score-delete" class="danger" disabled>選んだ記録を削除</button>
+          <button id="score-delete-all" class="danger">全記録を削除</button>
+          <button id="score-export">CSVで保存</button>
+        </div>
+        <table class="list">
+          <thead><tr><th><input type="checkbox" id="score-check-all"></th><th>順位</th><th>名前</th><th>ユーザーID</th><th>得点</th><th>正解</th><th>日時</th></tr></thead>
+          <tbody id="score-list"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ユーザー管理 -->
+    <section id="view-users" class="view">
+      <div class="card">
+        <h2>ユーザー管理</h2>
+        <div class="row">
+          <input id="user-filter" type="text" placeholder="IDまたは表示名で絞り込み">
+          <button id="user-reload">更新</button>
+        </div>
+        <p id="user-status" class="info"></p>
+        <div class="row">
+          <button id="user-delete" class="danger" disabled>選んだユーザーを削除</button>
+        </div>
+        <p class="hint">ユーザーを削除してもランキングの記録は残ります（記録は「ランキング管理」で削除できます）。</p>
+        <table class="list">
+          <thead><tr><th><input type="checkbox" id="user-check-all"></th><th>ユーザーID</th><th>表示名</th><th>登録日時</th><th></th></tr></thead>
+          <tbody id="user-list"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 問題管理 -->
+    <section id="view-words" class="view">
+      <div class="card">
+        <h2>問題セット</h2>
+        <p class="hint">「公開」にチェックしたセットだけが、アプリの「問題セット」に表示されます。上から順に並びます。</p>
+        <p id="sets-status" class="info"></p>
+        <table class="list">
+          <thead><tr><th>順番</th><th>名前</th><th>種類</th><th>件数</th><th>公開</th><th>操作</th></tr></thead>
+          <tbody id="set-list"></tbody>
+        </table>
+
+        <h3>新しい問題セットを登録</h3>
+        <form id="set-add-form" class="row">
+          <input id="set-add-label" type="text" maxlength="40" placeholder="問題セットの名前（例：Target 1900 Part1）" required>
+          <label class="file-btn">CSVを選ぶ<input id="set-add-file" type="file" accept=".csv,text/csv" hidden></label>
+          <button type="submit" class="primary">登録</button>
+        </form>
+        <p id="set-add-file-name" class="info"></p>
+        <p class="hint">CSVは「単語形式」（<code>english,japanese</code> または <code>単語,意味</code>）と「問題形式」（<code>question,choice1,choice2,choice3,choice4,answer,explanation</code>）に対応。1行目の見出しで自動判別します。どちらも <code>page</code>（または <code>ページ</code>）列を追加できます。Excel では「CSV UTF-8」で保存してください。</p>
+      </div>
+
+      <!-- セットの編集 -->
+      <div id="editor" class="card editor" hidden>
+        <h2 id="editor-title">編集</h2>
+        <p id="words-status" class="info"></p>
+        <p id="editor-readonly" class="warn-text" hidden>組み込みの問題セットは中身を変更できません。編集するには「複製して登録」してください。</p>
+        <p id="words-dirty" class="warn-text" hidden>未保存の変更があります。「保存」を押すとアプリに反映されます。</p>
+        <div class="row">
+          <input id="editor-label" type="text" maxlength="40" placeholder="問題セットの名前">
+          <button id="words-save" class="primary" disabled>保存</button>
+          <label class="file-btn editable">CSVで中身を置き換え<input id="words-file" type="file" accept=".csv,text/csv" hidden></label>
+          <button id="words-export">CSVで保存</button>
+          <button id="editor-copy">複製して登録</button>
+          <button id="editor-close">閉じる</button>
+        </div>
+
+        <div class="editable">
+          <h3 id="item-form-title">単語を追加</h3>
+          <form id="word-add-form" class="row">
+            <input id="word-en" type="text" placeholder="英単語" required>
+            <input id="word-ja" type="text" placeholder="日本語の意味" required>
+            <input id="word-page" class="page-input" type="text" maxlength="20" placeholder="ページ（省略可）">
+            <button type="submit">追加</button>
+          </form>
+          <details id="question-form-box">
+            <summary>4択問題を追加</summary>
+            <form id="question-add-form">
+              <input id="qa-q" type="text" placeholder="問題文（例：My sister is good ( ) playing the piano.）" required>
+              <div class="row">
+                <input id="qa-c1" type="text" placeholder="選択肢1" required>
+                <input id="qa-c2" type="text" placeholder="選択肢2" required>
+                <input id="qa-c3" type="text" placeholder="選択肢3">
+                <input id="qa-c4" type="text" placeholder="選択肢4">
+              </div>
+              <div class="row">
+                <select id="qa-answer">
+                  <option value="1">正解：1</option><option value="2">正解：2</option>
+                  <option value="3">正解：3</option><option value="4">正解：4</option>
+                </select>
+                <input id="qa-ex" type="text" placeholder="解説（省略可）">
+                <input id="qa-page" class="page-input" type="text" maxlength="20" placeholder="ページ（省略可）">
+                <button type="submit">追加</button>
+              </div>
+            </form>
+          </details>
+          <p id="editing-note" class="warn-text" hidden></p>
+        </div>
+
+        <div class="row">
+          <input id="word-filter" type="text" placeholder="検索">
+        </div>
+        <table class="list">
+          <thead><tr><th>#</th><th>問題・英単語</th><th>答え・選択肢</th><th>ページ</th><th></th></tr></thead>
+          <tbody id="word-list"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="csv.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
